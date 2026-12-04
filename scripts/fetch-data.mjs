@@ -10,6 +10,7 @@
 
 import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { isAnnualVersion } from '../src/lib/releaseKind.mjs';
 
 const API = process.env.CLB_API || 'https://api.checklistbank.org';
 const PROJECT_KEY = Number(process.env.COL_KEY || 3);
@@ -216,7 +217,7 @@ function interpret(key, r) {
   r.key = key;
   r.attempt = r.dataset.attempt;
   r.extended = r.dataset.origin === 'xrelease';
-  r.annual = (r.dataset.version || '').startsWith('Annual');
+  r.annual = isAnnualVersion(r.dataset.version);
   r.srcCnt = r.sources ? r.sources.length : 'unknown';
   return r;
 }
@@ -332,7 +333,9 @@ async function buildChangelog() {
   for (const key of [...keys].sort((a, b) => a - b)) {
     const r = interpret(key, rels[key]);
     if (r.extended) {
-      log.push(prepareChange(r, r.annual ? prevXAnnual : prevX));
+      // Annual 2026 is the first annual XR: with no annual XR before it, diff it
+      // against the last monthly XR instead of showing every source as added.
+      log.push(prepareChange(r, r.annual ? (prevXAnnual ?? prevX) : prevX));
       if (r.annual) prevXAnnual = r;
       prevX = r;
     } else {

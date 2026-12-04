@@ -1,6 +1,6 @@
 /* Hide the source list's "Include XR" toggle — the only checkbox in the list —
-   for single-lineage releases (Base, annual) where there is no Extended (XR)
-   data to include. The count beside it then spans the full row. The wrapper
+   for Base releases (the Base version, annual editions up to 2025) where there
+   is no Extended (XR) data to include. The count beside it then spans the full row. The wrapper
    gets .sources-single from SourceListIsland based on the active version, and
    this stylesheet rides along with the island (loaded only where it renders). */
 .sources-single .ant-col:has(.ant-checkbox) {

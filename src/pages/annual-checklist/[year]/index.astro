@@ -1,7 +1,7 @@
 ---
 import Content from '@layouts/Content.astro';
 import TreeIsland from '@components/islands/TreeIsland.tsx';
-import { clbAnnualYears, annualKeyByYear, versions } from '@data/versions';
+import { clbAnnualYears, annualKeyByYear } from '@data/versions';
 import { metadata } from '@data/releaseMetadata';
 import { colFetch } from '@lib/colApi';
 
@@ -14,7 +14,9 @@ export function getStaticPaths() {
 
 const { year } = Astro.params;
 const datasetKey = annualKeyByYear[Number(year)];
-const versionStr = versions.find((v) => v.kind === 'annual' && String(v.year) === year)?.version ?? `Annual Checklist ${year}`;
+// The edition's display name. Not the version string: from 2026 that is just
+// the year ("2026"), which reads badly in prose.
+const versionStr = `Annual Checklist ${year}`;
 
 // Which root the tree opens on load. The library no longer auto-expands any
 // node, so resolve it at build time: prefer Eukaryota (CS5HF, as in the current

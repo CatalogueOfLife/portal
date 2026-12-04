@@ -8,12 +8,14 @@
 // (islands call resolveVersionFromLocation). localStorage only remembers the
 // last pick to preselect the homepage selector — it never drives routing.
 import { colPaths } from './colPaths';
-import { annualKeyByYear, baseKey, extendedKey, type VersionKind } from '@data/versions';
+import { annualExtendedByYear, annualKeyByYear, baseKey, extendedKey, type VersionKind } from '@data/versions';
 import { isVersionSpecificPath, VERSION_STORAGE_KEY } from './versionLabel';
 
 export interface VersionContext {
   kind: VersionKind;
   datasetKey: number;
+  /** True when the release is an Extended release: the Extended version, and annual editions from 2026. */
+  extended: boolean;
   year?: number;
   /** Per-kind URL prefixes for withRouting cross-links. */
   linkPaths: typeof colPaths;
@@ -32,6 +34,7 @@ export function resolveVersion(pathname = '/', search = ''): VersionContext {
       return {
         kind: 'annual',
         datasetKey: key,
+        extended: !!annualExtendedByYear[year],
         year,
         linkPaths: {
           taxon: `${base}/taxon/`,
@@ -45,9 +48,9 @@ export function resolveVersion(pathname = '/', search = ''): VersionContext {
     }
   }
   if (new URLSearchParams(search).get('v') === 'br') {
-    return { kind: 'base', datasetKey: baseKey, linkPaths: colPaths, linkQuery: '?v=br', label: 'Base' };
+    return { kind: 'base', datasetKey: baseKey, extended: false, linkPaths: colPaths, linkQuery: '?v=br', label: 'Base' };
   }
-  return { kind: 'extended', datasetKey: extendedKey, linkPaths: colPaths, linkQuery: '', label: 'Extended' };
+  return { kind: 'extended', datasetKey: extendedKey, extended: true, linkPaths: colPaths, linkQuery: '', label: 'Extended' };
 }
 
 export function resolveVersionFromLocation(): VersionContext {
