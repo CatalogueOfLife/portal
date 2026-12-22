@@ -9,6 +9,7 @@ permalink: /data/download
 
 import { metadata } from '@data/releaseMetadata';
 import { numf } from '@lib/numf';
+import { MergedIcon } from 'col-browser/markers';
 import { timeline } from '@data/timeline';
 import ChangesOverTime from '@components/ChangesOverTime.astro';
 
@@ -40,7 +41,7 @@ Download the **full latest** release of the Catalogue of Life updated monthly or
     <ul class="pricing-table">
       <li class="title">Base Release</li>
       <li class="price">Version {base?.current.version}</li>
-      <li class="description">The COL <a href="/building/releases#base">Base Release</a> prioritises accuracy and only includes scrutinized, global sources. It <i>excludes</i> all information marked up with the XR icon.</li>
+      <li class="description">The COL <a href="/building/releases#base">Base Release</a> prioritises accuracy and only includes scrutinized, global sources. It <i>excludes</i> all information marked with the <MergedIcon /> icon.</li>
       <li class="bullet-item"><span class="number">{numf(base?.metrics.nameCount)}</span> Names</li>
       <li class="bullet-item"><span class="number">{numf(base?.metrics.taxaByRankCount?.species)}</span> Species</li>
       <li class="bullet-item"><span class="number">{numf(base?.sourceCount)}</span> Sources</li>

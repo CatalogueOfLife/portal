@@ -1,4 +1,4 @@
-/* Hide the source list's "Include XR" toggle — the only checkbox in the list —
+/* Hide the source list's "Include merged sources" toggle — the only checkbox in the list —
    for Base releases (the Base version, annual editions up to 2025) where there
    is no Extended (XR) data to include. The count beside it then spans the full row. The wrapper
    gets .sources-single from SourceListIsland based on the active version, and

@@ -6,6 +6,7 @@ import { metadata, datasetKey } from '@data/releaseMetadata';
 import { milestones, milestoneCount } from '@data/milestones';
 import { getPosts } from '@lib/posts';
 import { numf } from '@lib/numf';
+import { MergedIcon } from 'col-browser/markers';
 
 const counts = await Promise.all(milestones.map(milestoneCount));
 const recent = (await getPosts()).slice(0, 8);
@@ -135,7 +136,7 @@ const partners = [
         <p>
           The Catalogue of Life includes information with different gradients of quality. The base release is verified
           by taxonomic experts specifically for COL. The Extended Release includes extra data from other sources
-          (indicated with the <span class="xr-icon">XR</span> icon). Read about the
+          (indicated with the <MergedIcon /> icon). Read about the
           <a href="/building/releases">different releases</a> COL provides.
         </p>
 

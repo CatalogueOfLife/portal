@@ -50,7 +50,7 @@ You can also choose the way your search matches the results:
 
 By default you will access **All** the catalogue names, including those coming from authoritative vetted sources and from regional, national or policy- relevant sources ([check Assembly for more details](/building/assembly)).
 
-To search only within the vetted sources select **Base**, to search within the other sources select **Extended**. You can always  identify the names coming from regional, national or policy- relevant sources by the XR icon next to them. 
+To search only within the vetted sources select **Base**, to search within the other sources select **Extended**. You can always  identify the names coming from regional, national or policy- relevant sources by the icon next to them, an arrow that a second line joins. 
 
 Click on the name of your interest to access the relevant details page.
 
